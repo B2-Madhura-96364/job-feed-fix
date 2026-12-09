@@ -62,3 +62,19 @@ def dedupe(jobs):
 
 def fresher_feed(jobs):
     return [dict(j, city=normalize_city(j["city"])) for j in dedupe(jobs) if is_fresher(j)]
+
+def search(jobs, city=None, role_contains=None, fresher_only=True):
+    """Clean, filter and sort jobs. Filters are ANDed; None/blank means 'no filter'. Newest first."""
+    wanted = normalize_city(city) if city and city.strip() else None
+    needle = role_contains.strip().lower() if role_contains and role_contains.strip() else None
+    out = []
+    for j in dedupe(jobs):
+        if fresher_only and not is_fresher(j):
+            continue
+        j = dict(j, city=normalize_city(j["city"]))
+        if wanted and j["city"] != wanted:
+            continue
+        if needle and needle not in j["title"].lower():
+            continue
+        out.append(j)
+    return sorted(out, key=lambda j: j.get("posted_on") or "", reverse=True)  # stable: ties keep input order
