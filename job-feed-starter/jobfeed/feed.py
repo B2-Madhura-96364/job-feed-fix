@@ -77,4 +77,4 @@ def search(jobs, city=None, role_contains=None, fresher_only=True):
         if needle and needle not in j["title"].lower():
             continue
         out.append(j)
-    return sorted(out, key=lambda j: j.get("posted_on") or "", reverse=True)  # stable: ties keep input order
+    return sorted(out, key=lambda j: j.get("posted_on") or "", reverse=True)  # stable: ties keep input order  
