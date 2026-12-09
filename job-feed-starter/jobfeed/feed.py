@@ -37,11 +37,24 @@ def is_fresher(job):
     y = min_years(job["experience"])
     return y is not None and y <= 1
 
+def _clean(text):
+    return " ".join(text.split()).lower()
+
+# def dedupe(jobs):
+#     """Remove the same post listed twice (same company + title + city)."""
+#     seen, out = set(), []
+#     for j in jobs:
+#         k = (j["company"], j["title"], j["city"])
+#         if k not in seen:
+#             seen.add(k)
+#             out.append(j)
+#     return out
+
 def dedupe(jobs):
-    """Remove the same post listed twice (same company + title + city)."""
+    """Remove the same post listed twice (same company + title + city), ignoring case."""
     seen, out = set(), []
     for j in jobs:
-        k = (j["company"], j["title"], j["city"])
+        k = (_clean(j["company"]), _clean(j["title"]), normalize_city(j["city"]).lower())
         if k not in seen:
             seen.add(k)
             out.append(j)
