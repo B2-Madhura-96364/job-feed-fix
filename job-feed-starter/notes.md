@@ -5,8 +5,7 @@ The code looked at the last number in the text, which is the 2. It thought "this
 ## Broke:Bug 2-> city names were matched exactly, so capital letters broke the lookup
 
 
-## Broke: Bug 3->
-duplicates weren't caught if the capital letters differed
+## Broke: Bug 3->duplicates weren't caught if the capital letters differed
 
 The fix is to compare them in lowercase, so repeats are recognised and shown once
 
@@ -17,4 +16,4 @@ Added: search(...) (cleans, ANDs filters, newest first, doesn't mutate input) an
 
 Threw away: a version of search that filtered on the raw city string (missed "PUNE"/"Pune "); a frontend idea, since I chose the backend track.
 
-not deployed yet
+## not deployed yet
